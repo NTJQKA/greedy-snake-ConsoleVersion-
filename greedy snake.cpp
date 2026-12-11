@@ -1,4 +1,4 @@
-#include <iostream>
+ï»¿#include <iostream>
 #include <vector>
 #include <conio.h>
 #include <windows.h>
@@ -9,27 +9,27 @@ using namespace std;
 
 class SnakeGame {
 private:
-    enum Direction { STOP, UP, DOWN, LEFT, RIGHT }; // ¶¨ÒåÒ»¸öÃ¶¾ÙÀàDirection£¬ÓÃÓÚ±íÊ¾·½Ïò
+    enum Direction { STOP, UP, DOWN, LEFT, RIGHT }; // å®šä¹‰ä¸€ä¸ªæšä¸¾ç±»Directionï¼Œç”¨äºè¡¨ç¤ºæ–¹å‘
     
-    static const int WIDTH = 40;  // Ôö¼Ó¿í¶È
-    static const int HEIGHT = 25; // Ôö¼Ó¸ß¶È
+    static const int WIDTH = 40;  // å¢åŠ å®½åº¦
+    static const int HEIGHT = 25; // å¢åŠ é«˜åº¦
     
     struct Point {
         int x;
         int y;
     };
 
-    vector<Point> snake;  // Ê¹ÓÃvector´æ´¢Éß
+    vector<Point> snake;  // ä½¿ç”¨vectorå­˜å‚¨è›‡
     Point food;
     Direction dir;
     int sleep_time;
     int score;
-    int Highscore;  //ÀúÊ·×î¸ß·ÖÊı
-    bool gameBegin;  //ÓÃÓÚÅĞ¶ÏÓÎÏ·¿ªÊ¼²¢Êä³öĞÂÊÖ°´¼ü½Ì³Ì ºóÃæ²»ÔÙÊä³ö
+    int Highscore;  //å†å²æœ€é«˜åˆ†æ•°
+    bool gameBegin;  //ç”¨äºåˆ¤æ–­æ¸¸æˆå¼€å§‹å¹¶è¾“å‡ºæ–°æ‰‹æŒ‰é”®æ•™ç¨‹ åé¢ä¸å†è¾“å‡º
     bool gameOver;
-    char screen[HEIGHT][WIDTH]; // Ë«»º³åÇø
+    char screen[HEIGHT][WIDTH]; // åŒç¼“å†²åŒº
 
-    // ÒÆ¶¯¿ØÖÆÌ¨¹â±êÎ»ÖÃ
+    // ç§»åŠ¨æ§åˆ¶å°å…‰æ ‡ä½ç½®
     void gotoxy(int x, int y) {
         COORD coord;
         coord.X = x;
@@ -37,23 +37,23 @@ private:
         SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coord);
     }
 
-    // ÇåÀíÈô¸ÉĞĞ£¨ÓÃÓÚÒ»¾äÓÎÏ·½áÊø£¬ÏÎ½ÓÏÂÒ»³¡Ê±£©
+    // æ¸…ç†è‹¥å¹²è¡Œï¼ˆç”¨äºä¸€å¥æ¸¸æˆç»“æŸï¼Œè¡”æ¥ä¸‹ä¸€åœºæ—¶ï¼‰
     void clearline(int x) {
         for (int i = 0; i < x; ++i) {
-            cout << "                                                                      " << endl; // Êä³ö70¸ö¿Õ¸ñ
+            cout << "                                                                      " << endl; // è¾“å‡º70ä¸ªç©ºæ ¼
         }
     }
 
-    // Òş²Ø¹â±ê
+    // éšè—å…‰æ ‡
     void hideCursor() {
         HANDLE consoleHandle = GetStdHandle(STD_OUTPUT_HANDLE);
         CONSOLE_CURSOR_INFO cursorInfo;
         GetConsoleCursorInfo(consoleHandle, &cursorInfo);
-        cursorInfo.bVisible = false; // ÉèÖÃ¹â±ê²»¿É¼û
+        cursorInfo.bVisible = false; // è®¾ç½®å…‰æ ‡ä¸å¯è§
         SetConsoleCursorInfo(consoleHandle, &cursorInfo);
     }
 
-    // ÉèÖÃ¿ØÖÆÌ¨´°¿Ú´óĞ¡
+    // è®¾ç½®æ§åˆ¶å°çª—å£å¤§å°
     void setConsoleSize(int width, int height) {
         HWND console = GetConsoleWindow();
         RECT r;
@@ -65,19 +65,19 @@ public:
     SnakeGame() : score(0), gameOver(false) {
         snake.reserve(100);
         hideCursor();
-        //setConsoleSize(WIDTH * 8, HEIGHT * 16); // ÉèÖÃ¿ØÖÆÌ¨´°¿Ú´óĞ¡
+        //setConsoleSize(WIDTH * 8, HEIGHT * 16); // è®¾ç½®æ§åˆ¶å°çª—å£å¤§å°
         reset();
-        sleep_time = 200;  //Ë¯ÃßÊ±¼ä³õÊ¼»¯
-        Highscore = 0;  //HighscoreÓ¦µ±³õÊ¼»¯£¬µ«ÊÇ²»¸úËæreset³õÊ¼»¯£¬ÒòÎªHighscoreÒ»Ö±±£´æµ½ÓÃ»§ÍË³öÓÎÏ·
+        sleep_time = 200;  //ç¡çœ æ—¶é—´åˆå§‹åŒ–
+        Highscore = 0;  //Highscoreåº”å½“åˆå§‹åŒ–ï¼Œä½†æ˜¯ä¸è·Ÿéšresetåˆå§‹åŒ–ï¼Œå› ä¸ºHighscoreä¸€ç›´ä¿å­˜åˆ°ç”¨æˆ·é€€å‡ºæ¸¸æˆ
     }
 
     void reset() {
         snake.clear();
-        // ³õÊ¼»¯ÉßÍ·Î»ÖÃ
+        // åˆå§‹åŒ–è›‡å¤´ä½ç½®
         snake.push_back({WIDTH/2, HEIGHT/2});
-        // Éú³ÉÊ³Îï
+        // ç”Ÿæˆé£Ÿç‰©
         generateFood();
-        // ³õÊ¼»¯·½Ïò
+        // åˆå§‹åŒ–æ–¹å‘
         dir = STOP;
         score = 0;
         gameBegin = true;
@@ -87,7 +87,7 @@ public:
     void generateFood() {
         food.x = rand() % (WIDTH-2) + 1;
         food.y = rand() % (HEIGHT-2) + 1;
-        // È·±£Ê³Îï²»ÔÚÉßÉíÉÏ
+        // ç¡®ä¿é£Ÿç‰©ä¸åœ¨è›‡èº«ä¸Š
         for (const auto & seg : snake) {
             if (seg.x == food.x && seg.y == food.y) {
                 generateFood();
@@ -97,14 +97,14 @@ public:
     }
 
     void draw() { //output
-        // Çå¿ÕÆÁÄ»»º³åÇø
+        // æ¸…ç©ºå±å¹•ç¼“å†²åŒº
         for (int y = 0; y < HEIGHT; ++y) {
             for (int x = 0; x < WIDTH; ++x) {
                 screen[y][x] = ' ';
             }
         }
 
-        // »æÖÆ±ß½ç
+        // ç»˜åˆ¶è¾¹ç•Œ
         for (int i = 0; i < WIDTH; ++i) {
             screen[0][i] = '#';
             screen[HEIGHT-1][i] = '#';
@@ -114,19 +114,19 @@ public:
             screen[y][WIDTH-1] = '#';
         }
 
-        // »æÖÆÉßÍ·
+        // ç»˜åˆ¶è›‡å¤´
         screen[snake[0].y][snake[0].x] = 'O';
 
-        // »æÖÆÊ³Îï
+        // ç»˜åˆ¶é£Ÿç‰©
         screen[food.y][food.x] = '*';
 
-        // »æÖÆÉßÉí
+        // ç»˜åˆ¶è›‡èº«
         for (size_t i = 1; i < snake.size(); ++i) {
             screen[snake[i].y][snake[i].x] = 'o';
         }
 
-        // ½«»º³åÇøÄÚÈİÊä³öµ½¿ØÖÆÌ¨
-        gotoxy(0, 0); // ÒÆ¶¯¹â±êµ½×óÉÏ½Ç
+        // å°†ç¼“å†²åŒºå†…å®¹è¾“å‡ºåˆ°æ§åˆ¶å°
+        gotoxy(0, 0); // ç§»åŠ¨å…‰æ ‡åˆ°å·¦ä¸Šè§’
         for (int y = 0; y < HEIGHT; ++y) {
             for (int x = 0; x < WIDTH; ++x) {
                 cout << screen[y][x];
@@ -134,38 +134,48 @@ public:
             cout << endl;
         }
 
-        // ÏÔÊ¾·ÖÊı
+        // æ˜¾ç¤ºåˆ†æ•°
         gotoxy(0, HEIGHT);
         clearline(1);
         gotoxy(0, HEIGHT);
-        cout << "Score: " << score << '\t' << "History High Score: " << Highscore << endl;//¸üĞÂ·ÖÊı£¬ÆäÖĞ£¬Ğ´'\t'ÖÆ±í·û²»¸²¸ÇÔ­ÓĞÄÚÈİ£¬×¢Òâ
+        cout << "Score: " << score << '\t' << "History High Score: " << Highscore << endl;//æ›´æ–°åˆ†æ•°ï¼Œå…¶ä¸­ï¼Œå†™'\t'åˆ¶è¡¨ç¬¦ä¸è¦†ç›–åŸæœ‰å†…å®¹ï¼Œæ³¨æ„
 
-        //³·È¥°´¼üÌáÊ¾
+        //æ’¤å»æŒ‰é”®æç¤º
         if (!gameBegin) clearline(1);
     }
 
     void input() {
         if (_kbhit()) {
-            gameBegin = false;//Ò»µ©ÓÃ»§½øĞĞÁËµÚÒ»´Î°´¼ü£¬ÊÓÎªÓÎÏ·¿ªÊ¼²¢È¡Ïû°´¼üÌáÊ¾
-            switch (_getch()) {
-                case 'w': if (dir != DOWN) dir = UP; break;
-                case 's': if (dir != UP) dir = DOWN; break;
-                case 'a': if (dir != RIGHT) dir = LEFT; break;
-                case 'd': if (dir != LEFT) dir = RIGHT; break;
-                case 'x': gameOver = true; break;
+            int key = _getch();
+            if (key == 0 || key == 224) { // æ–¹å‘é”®ï¼šå…ˆè¯»åˆ°æ‰©å±•ç å‰ç¼€
+                switch (_getch()) {
+                    case 72: if (dir != DOWN) dir = UP; break;
+                    case 80: if (dir != UP) dir = DOWN; break;
+                    case 75: if (dir != RIGHT) dir = LEFT; break;
+                    case 77: if (dir != LEFT) dir = RIGHT; break;
+                }
+            } else {
+                switch (key) {
+                    case 'w': case 'W': if (dir != DOWN) dir = UP; break;
+                    case 's': case 'S': if (dir != UP) dir = DOWN; break;
+                    case 'a': case 'A': if (dir != RIGHT) dir = LEFT; break;
+                    case 'd': case 'D': if (dir != LEFT) dir = RIGHT; break;
+                    case 'x': case 'X': gameOver = true; break;
+                }
             }
+            if (dir != STOP) gameBegin = false; // åªæœ‰æœ‰æ•ˆæ–¹å‘é”®æ‰æ¸…é™¤å¼€å§‹æç¤º
         }
     }
 
     void update() {
         if (dir == STOP) return;
 
-        // ÒÆ¶¯ÉßÉí
+        // ç§»åŠ¨è›‡èº«
         for (size_t i = snake.size()-1; i > 0; --i) {
             snake[i] = snake[i-1];
         }
 
-        // ÒÆ¶¯ÉßÍ·
+        // ç§»åŠ¨è›‡å¤´
         switch (dir) {
             case UP:    --snake[0].y; break;
             case DOWN:  ++snake[0].y; break;
@@ -173,15 +183,15 @@ public:
             case RIGHT: ++snake[0].x; break;
         }
 
-        // ¼ì²âÅö×²
-        // ±ß½çÅö×²
+        // æ£€æµ‹ç¢°æ’
+        // è¾¹ç•Œç¢°æ’
         if (snake[0].x <= 0 || snake[0].x >= WIDTH - 1 ||
             snake[0].y <= 0 || snake[0].y >= HEIGHT - 1) {
             gameOver = true;
             return;
         }
 
-        // ×ÔÉíÅö×²
+        // è‡ªèº«ç¢°æ’
         for (size_t i = 1; i < snake.size(); ++i) {
             if (snake[0].x == snake[i].x && snake[0].y == snake[i].y) {
                 gameOver = true;
@@ -189,7 +199,7 @@ public:
             }
         }
 
-        // ³ÔÊ³Îï
+        // åƒé£Ÿç‰©
         if (snake[0].x == food.x && snake[0].y == food.y) {
             score += 10;
             snake.push_back(snake.back());
@@ -197,12 +207,12 @@ public:
         }
     }
 
-    // ÓÎÏ·¿ªÊ¼Ê±¿Ì£¬Íæ¼Ò½»»¥
+    // æ¸¸æˆå¼€å§‹æ—¶åˆ»ï¼Œç©å®¶äº¤äº’
     void gamestartInteract() {
         gotoxy(0, HEIGHT + 1);
         clearline(3);
         gotoxy(0, HEIGHT + 1);
-        cout << "ÇëÑ¡ÔñÄúµÄÓÎÏ·ÄÑ¶È£º1.¼òµ¥ 2.ÖĞµÈ 3.À§ÄÑ£¬ÊäÈë°¢À­²®Êı×Öºó»Ø³µ" << endl;
+        cout << "è¯·é€‰æ‹©æ¸¸æˆéš¾åº¦ï¼š1.ç®€å• 2.ä¸­ç­‰ 3.å›°éš¾ï¼ˆè¾“å…¥æ•°å­—åæŒ‰å›è½¦ï¼‰" << endl;
         int opt = 0;
         cin >> opt;
         switch (opt) {
@@ -213,17 +223,17 @@ public:
         gotoxy(0, HEIGHT + 1);
         clearline(2);
         gotoxy(0, HEIGHT + 1);
-        cout << "Ñ¡Ôñ³É¹¦£¬°´ÏÂW/A/S/D¿ªÊ¼ÓÎÏ·";
+        cout << "é€‰æ‹©æˆåŠŸï¼Œè¯·æŒ‰ W/A/S/D æˆ–æ–¹å‘é”®å¼€å§‹æ¸¸æˆï¼ˆW/A/S/D éœ€è‹±æ–‡è¾“å…¥ï¼‰";
     }
 
-    // ½áËã»­Ãæ
+    // ç»“ç®—ç”»é¢
     void stageClear() {
         gotoxy(0, HEIGHT);
         Highscore = max(Highscore, score);
-        cout << "Score: " << score << '\t' << "History High Score: " << Highscore << endl;//¸üĞÂ·ÖÊı
+        cout << "Score: " << score << '\t' << "History High Score: " << Highscore << endl;//æ›´æ–°åˆ†æ•°
         cout << "Game Over! Final Score: " << score;
         clearline(1);
-        cout << "ÊÇ·ñÏëÒªÔÙÀ´Ò»¾Ö£¿ÈôÊÇ£¬ÊäÈë1£¬·ñÔò£¬ÊäÈë0£¬ÊäÈëºó°´ÏÂ»Ø³µ" << endl;
+        cout << "æ˜¯å¦å†æ¥ä¸€å±€ï¼Ÿè¾“å…¥ 1 ç»§ç»­ï¼Œè¾“å…¥ 0 é€€å‡ºï¼Œç„¶åæŒ‰å›è½¦" << endl;
     }
 
     void run() {
@@ -236,14 +246,14 @@ public:
             while (!gameOver) {
                 draw();//output to screen
                 input();
-                update();//updateÒ»¶¨ÊÇ½ôËæÔÚinputÖ®ºó£¬draw·ÅÔÚ×îÇ°Ãæ·ÀÖ¹È±Ê§µÚÒ»Ö¡
+                update();//updateä¸€å®šæ˜¯ç´§éšåœ¨inputä¹‹åï¼Œdrawæ”¾åœ¨æœ€å‰é¢é˜²æ­¢ç¼ºå¤±ç¬¬ä¸€å¸§
                 Sleep(sleep_time);
             }
             stageClear();
             cin >> continue_game;
         } while (continue_game);
 
-        cout << "ÓÎÏ·½áÊø£¬ÄúµÄÀúÊ·×î¸ßµÃ·ÖÎª " << Highscore << " ·Ö£¡" << endl;
+        cout << "æ¸¸æˆç»“æŸï¼Œæ‚¨çš„å†å²æœ€é«˜å¾—åˆ†ä¸º " << Highscore << " åˆ†ï¼" << endl;
         system("pause");
     }
 };
